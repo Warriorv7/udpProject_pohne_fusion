@@ -1,8 +1,0 @@
-<?php
-require_once __DIR__ . '/connectdatabase.php';
-$db=$conn ?? ($con ?? null); $orders=[]; $error='';
-if (!$db instanceof mysqli) $error='connectdatabase.php must expose mysqli connection as $conn or $con.';
-else { $result=$db->query("SELECT order_id, product, price, qty, payment, status FROM `order` ORDER BY order_id DESC"); if ($result) { while($row=$result->fetch_assoc()) $orders[]=$row; $result->free(); } else $error='Could not read orders. Check the `order` table columns.'; }
-function e($v){return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
-?>
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Phone Fusion - Orders</title><link rel="stylesheet" href="style.css"></head><body><div class="header"></div><section class="page active"><h2>My Orders</h2><?php if($error!==''): ?><p role="alert"><?php echo e($error); ?></p><?php endif; ?><table><thead><tr><th>Order ID</th><th>Product</th><th>Price</th><th>Qty</th><th>Payment</th><th>Status</th></tr></thead><tbody><?php if(!$orders && $error===''): ?><tr><td colspan="6">No Orders Yet</td></tr><?php else: foreach($orders as $o): ?><tr><td>#<?php echo e($o['order_id']); ?></td><td><?php echo e($o['product']); ?></td><td>₹<?php echo number_format((float)$o['price'],2); ?></td><td><?php echo e($o['qty']); ?></td><td><?php echo e($o['payment']); ?></td><td><?php echo e($o['status']); ?></td></tr><?php endforeach; endif; ?></tbody></table></section><script src="data.js"></script><script src="app.js"></script></body></html>
